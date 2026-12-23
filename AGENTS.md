@@ -185,7 +185,7 @@ src/
 ### Build Configuration
 - **Build command**: `npm run build`
 - **Build output directory**: `dist`
-- **Node version**: the version in `.nvmrc` (set via NODE_VERSION env var)
+- **Node version**: Cloudflare Pages reads it from `.nvmrc`
 
 ### Deployment Methods
 1. **GitHub Integration** (recommended): Auto-deploy on push to main

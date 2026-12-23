@@ -6,7 +6,7 @@ A frontend-only web application built with Vite, React 19, and TypeScript that e
 
 **Tech Stack:** Vite 7.x, React 19.x, TypeScript (strict), Vitest, Biome, Lucide React icons, Cloudflare Pages deployment
 
-**Node Version:** 22.20.0 (see .nvmrc)
+**Node Version:** the version in `.nvmrc`
 
 ## Development Commands
 

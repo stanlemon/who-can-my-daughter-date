@@ -103,7 +103,7 @@ The built files will be in the `dist` directory.
    - **Build command**: `npm run build`
    - **Build output directory**: `dist`
    - **Root directory**: `/`
-   - **Node version**: Set `NODE_VERSION` to the version in `.nvmrc`
+   - **Node version**: Cloudflare Pages reads it from `.nvmrc`
 5. Click "Save and Deploy"
 
 Cloudflare Pages will automatically deploy on every push to your main branch.

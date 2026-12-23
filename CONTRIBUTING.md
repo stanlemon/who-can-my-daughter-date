@@ -41,7 +41,7 @@ Enhancement suggestions are tracked as GitHub issues. When creating an enhanceme
 
 ### Prerequisites
 
-- Node.js 22.20.0 (see `.nvmrc`)
+- The Node.js version in `.nvmrc`
 - npm (comes with Node.js)
 - nvm (recommended for Node version management)
 
