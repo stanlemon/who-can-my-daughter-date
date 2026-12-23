@@ -42,7 +42,7 @@ Enhancement suggestions are tracked as GitHub issues. When creating an enhanceme
 ### Prerequisites
 
 - The Node.js version in `.nvmrc`
-- npm (comes with Node.js)
+- pnpm (`package.json` pins the version)
 - nvm (recommended for Node version management)
 
 ### Setup Steps
@@ -62,7 +62,7 @@ Enhancement suggestions are tracked as GitHub issues. When creating an enhanceme
 
 4. Install dependencies:
    ```bash
-   npm install
+   pnpm install
    ```
 
 5. Create a feature branch:
@@ -74,7 +74,7 @@ Enhancement suggestions are tracked as GitHub issues. When creating an enhanceme
 
 1. **Run the dev server:**
    ```bash
-   npm run dev
+   pnpm run dev
    ```
    The app will be available at `http://localhost:5173`
 
@@ -82,39 +82,39 @@ Enhancement suggestions are tracked as GitHub issues. When creating an enhanceme
 
 3. **Run tests:**
    ```bash
-   npm test
+   pnpm test
    ```
 
 4. **Check linting:**
    ```bash
-   npm run lint
+   pnpm run lint
    ```
 
 5. **Fix linting issues:**
    ```bash
-   npm run lint:fix
+   pnpm run lint:fix
    ```
 
 6. **Format code:**
    ```bash
-   npm run format
+   pnpm run format
    ```
 
 7. **Type check:**
    ```bash
-   npm run type-check
+   pnpm run type-check
    ```
 
 8. **Build for production:**
    ```bash
-   npm run build
+   pnpm run build
    ```
 
 ### Before Submitting
 
 Ensure all these pass:
 ```bash
-npm run lint && npm run type-check && npm test && npm run build
+pnpm run lint && pnpm run type-check && pnpm test && pnpm run build
 ```
 
 ### Commit Guidelines

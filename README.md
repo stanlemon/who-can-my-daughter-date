@@ -17,7 +17,7 @@ A humorous questionnaire application that evaluates dating compatibility based o
 ## Prerequisites
 
 - Node.js version specified in `.nvmrc`
-- npm (comes with Node.js)
+- pnpm (`package.json` pins the version)
 - nvm (recommended for Node version management)
 
 ## Getting Started
@@ -34,30 +34,30 @@ nvm use
 ### Install dependencies
 
 ```bash
-npm install
+pnpm install
 ```
 
 ### Run development server
 
 ```bash
-npm run dev
+pnpm run dev
 ```
 
 The application will be available at `http://localhost:5173`
 
 ## Available Scripts
 
-- `npm run dev` - Start development server with hot reload
-- `npm run build` - Build for production
-- `npm run preview` - Preview production build locally
-- `npm test` - Run tests once
-- `npm run test:coverage` - Run tests and enforce coverage floors
-- `npm run test:watch` - Run tests in watch mode
-- `npm run test:ui` - Run tests with UI
-- `npm run lint` - Check code for linting errors with Biome
-- `npm run lint:fix` - Fix linting errors automatically with Biome
-- `npm run format` - Format code with Biome
-- `npm run type-check` - Run TypeScript type checking
+- `pnpm run dev` - Start development server with hot reload
+- `pnpm run build` - Build for production
+- `pnpm run preview` - Preview production build locally
+- `pnpm test` - Run tests once
+- `pnpm run test:coverage` - Run tests and enforce coverage floors
+- `pnpm run test:watch` - Run tests in watch mode
+- `pnpm run test:ui` - Run tests with UI
+- `pnpm run lint` - Check code for linting errors with Biome
+- `pnpm run lint:fix` - Fix linting errors automatically with Biome
+- `pnpm run format` - Format code with Biome
+- `pnpm run type-check` - Run TypeScript type checking
 
 ## Tech Stack
 
@@ -74,20 +74,20 @@ Tests are written using Vitest and React Testing Library. All components should 
 
 Run tests:
 ```bash
-npm test
+pnpm test
 ```
 
 Run tests in watch mode during development:
 ```bash
-npm run test:watch
+pnpm run test:watch
 ```
 
-CI runs `npm run test:coverage` with floors of 95% statements, 90% branches, 100% functions, and 97% lines. Coverage includes production TypeScript under `src/`, including files not imported by tests. The App regression completes the real six-question configuration, changes an answer, and checks that an incomplete questionnaire clears the verdict. Tests use jsdom without launching a browser.
+CI runs `pnpm run test:coverage` with floors of 95% statements, 90% branches, 100% functions, and 97% lines. Coverage includes production TypeScript under `src/`, including files not imported by tests. The App regression completes the real six-question configuration, changes an answer, and checks that an incomplete questionnaire clears the verdict. Tests use jsdom without launching a browser.
 
 ## Building for Production
 
 ```bash
-npm run build
+pnpm run build
 ```
 
 The built files will be in the `dist` directory.
@@ -112,7 +112,7 @@ Cloudflare Pages will automatically deploy on every push to your main branch.
 
 Install Wrangler:
 ```bash
-npm install -g wrangler
+pnpm add -g wrangler
 ```
 
 Login to Cloudflare:
@@ -122,7 +122,7 @@ wrangler login
 
 Deploy:
 ```bash
-npm run build
+pnpm run build
 wrangler pages deploy dist --project-name=who-can-my-daughter-date
 ```
 
@@ -195,9 +195,9 @@ The project is configured with:
 ## Development Guidelines
 
 - Write tests for all new components and features
-- Run `npm run lint` before committing
-- Use `npm run format` to format code
-- Ensure `npm run type-check` passes
+- Run `pnpm run lint` before committing
+- Use `pnpm run format` to format code
+- Ensure `pnpm run type-check` passes
 - Follow React best practices and hooks guidelines
 
 ## Contributing

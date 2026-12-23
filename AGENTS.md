@@ -26,17 +26,17 @@ Answer a series of questions to determine if someone is an acceptable dating can
 ## Development Commands
 
 ```bash
-npm run dev          # Start dev server (http://localhost:5173)
-npm run build        # Production build
-npm run preview      # Preview production build
-npm test             # Run tests once
-npm run test:coverage # Run tests and enforce coverage floors
-npm run test:watch   # Run tests in watch mode
-npm run test:ui      # Run tests with UI
-npm run lint         # Check linting
-npm run lint:fix     # Fix linting issues
-npm run format       # Format code with Biome
-npm run type-check   # TypeScript type checking
+pnpm run dev          # Start dev server (http://localhost:5173)
+pnpm run build        # Production build
+pnpm run preview      # Preview production build
+pnpm test             # Run tests once
+pnpm run test:coverage # Run tests and enforce coverage floors
+pnpm run test:watch   # Run tests in watch mode
+pnpm run test:ui      # Run tests with UI
+pnpm run lint         # Check linting
+pnpm run lint:fix     # Fix linting issues
+pnpm run format       # Format code with Biome
+pnpm run type-check   # TypeScript type checking
 ```
 
 ## Architecture & Patterns
@@ -154,7 +154,7 @@ describe('MyComponent', () => {
 ### Linting & Formatting
 - Biome linting must pass before committing
 - Biome handles consistent formatting
-- Run `npm run lint:fix` to auto-fix issues
+- Run `pnpm run lint:fix` to auto-fix issues
 - VSCode auto-formats on save
 
 ### File Organization
@@ -234,8 +234,8 @@ src/
 
 ### Debugging
 - Use browser DevTools and React DevTools
-- Vitest UI for debugging tests: `npm run test:ui`
-- TypeScript errors show in IDE and `npm run type-check`
+- Vitest UI for debugging tests: `pnpm run test:ui`
+- TypeScript errors show in IDE and `pnpm run type-check`
 
 ## Code Style
 
@@ -299,10 +299,10 @@ The system provides immediate feedback for deal-breakers and nuanced evaluations
 1. Create feature branch
 2. Write tests first (TDD encouraged)
 3. Implement feature
-4. Ensure all tests pass: `npm test`
-5. Check linting: `npm run lint`
-6. Check types: `npm run type-check`
-7. Build locally: `npm run build`
+4. Ensure all tests pass: `pnpm test`
+5. Check linting: `pnpm run lint`
+6. Check types: `pnpm run type-check`
+7. Build locally: `pnpm run build`
 8. Commit changes
 9. Push to GitHub (CI runs automatically)
 10. Merge when CI passes

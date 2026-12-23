@@ -11,15 +11,15 @@ A frontend-only web application built with Vite, React 19, and TypeScript that e
 ## Development Commands
 
 ```bash
-npm run dev          # Start dev server (http://localhost:5173)
-npm run build        # Production build
-npm run preview      # Preview production build
-npm test             # Run tests once
-npm run test:watch   # Run tests in watch mode
-npm run lint         # Check linting
-npm run lint:fix     # Fix linting issues
-npm run format       # Format code with Biome
-npm run type-check   # TypeScript type checking
+pnpm run dev          # Start dev server (http://localhost:5173)
+pnpm run build        # Production build
+pnpm run preview      # Preview production build
+pnpm test             # Run tests once
+pnpm run test:watch   # Run tests in watch mode
+pnpm run lint         # Check linting
+pnpm run lint:fix     # Fix linting issues
+pnpm run format       # Format code with Biome
+pnpm run type-check   # TypeScript type checking
 ```
 
 ## Code Guidelines
@@ -85,8 +85,8 @@ src/
 
 ### What to Do
 ✅ Write tests for all new components and features
-✅ Run `npm run lint` and `npm test` before committing
-✅ Use existing ecosystem tools (npm install, scaffolding tools)
+✅ Run `pnpm run lint` and `pnpm test` before committing
+✅ Use existing ecosystem tools (pnpm install, scaffolding tools)
 ✅ Keep changes minimal and focused
 ✅ Support both light and dark mode
 ✅ Ensure accessibility (ARIA labels, semantic HTML)
@@ -162,7 +162,7 @@ export default function MyComponent({ title, onAction }: MyComponentProps): JSX.
 1. Make changes in a feature branch
 2. Write tests (TDD encouraged)
 3. Implement feature
-4. Run: `npm test && npm run lint && npm run type-check && npm run build`
+4. Run: `pnpm test && pnpm run lint && pnpm run type-check && pnpm run build`
 5. Commit and push
 6. CI validates: lint → type-check → test → build
 7. Merge when CI passes
