@@ -112,7 +112,7 @@ src/
 
 **Platform:** Cloudflare Pages
 
-- Build command: `npm run build`
+- Build command: `pnpm run build`
 - Output directory: `dist`
 - Auto-deploy on push to main (GitHub integration)
 

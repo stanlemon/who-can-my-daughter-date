@@ -202,7 +202,7 @@ src/
 
 ### Build Configuration
 
-- **Build command**: `npm run build`
+- **Build command**: `pnpm run build`
 - **Build output directory**: `dist`
 - **Node version**: Cloudflare Pages reads it from `.nvmrc`
 
