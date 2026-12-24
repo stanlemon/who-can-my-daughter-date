@@ -49,23 +49,27 @@ Enhancement suggestions are tracked as GitHub issues. When creating an enhanceme
 
 1. Fork the repository
 2. Clone your fork:
+
    ```bash
    git clone https://github.com/YOUR-USERNAME/who-can-my-daughter-date.git
    cd who-can-my-daughter-date
    ```
 
 3. Install Node.js version:
+
    ```bash
    nvm install
    nvm use
    ```
 
 4. Install dependencies:
+
    ```bash
    pnpm install
    ```
 
 5. Create a feature branch:
+
    ```bash
    git checkout -b feature/your-feature-name
    ```
@@ -73,39 +77,47 @@ Enhancement suggestions are tracked as GitHub issues. When creating an enhanceme
 ### Development Workflow
 
 1. **Run the dev server:**
+
    ```bash
    pnpm run dev
    ```
+
    The app will be available at `http://localhost:5173`
 
 2. **Write tests** for your changes following existing test patterns
 
 3. **Run tests:**
+
    ```bash
    pnpm test
    ```
 
 4. **Check linting:**
+
    ```bash
    pnpm run lint
    ```
 
 5. **Fix linting issues:**
+
    ```bash
    pnpm run lint:fix
    ```
 
 6. **Format code:**
+
    ```bash
    pnpm run format
    ```
 
 7. **Type check:**
+
    ```bash
    pnpm run type-check
    ```
 
 8. **Build for production:**
+
    ```bash
    pnpm run build
    ```
@@ -113,6 +125,7 @@ Enhancement suggestions are tracked as GitHub issues. When creating an enhanceme
 ### Before Submitting
 
 Ensure all these pass:
+
 ```bash
 pnpm run lint && pnpm run type-check && pnpm test && pnpm run build
 ```
@@ -127,6 +140,7 @@ pnpm run lint && pnpm run type-check && pnpm test && pnpm run build
 - Reference issues and pull requests when relevant
 
 Example:
+
 ```
 Add pineapple pizza question validation
 

@@ -7,6 +7,7 @@ A frontend-only web application built with Vite, React 19, and TypeScript that e
 ### Application Purpose
 
 Answer a series of questions to determine if someone is an acceptable dating candidate. The system supports:
+
 - Immediate disqualifications (e.g., Cleveland Browns fans, pineapple pizza enthusiasts)
 - Combination rules (e.g., Steelers fans get conditional approval, but pineapple + ketchup together is unforgivable)
 - Config-driven questions and evaluation logic
@@ -42,6 +43,7 @@ pnpm run type-check   # TypeScript type checking
 ## Architecture & Patterns
 
 ### Frontend-Only Application
+
 - No backend server required
 - All logic runs in the browser
 - Static deployment to Cloudflare Pages
@@ -52,12 +54,14 @@ pnpm run type-check   # TypeScript type checking
 The app is built around a config-driven questionnaire evaluation system:
 
 #### Data Model (src/types/questions.ts)
+
 - **Question**: Defines question text, type (select/radio), and answer options
 - **AnswerOption**: Each option can be marked as immediate disqualifier or have tags
 - **EvaluationRule**: Rules that match answer combinations to verdicts
 - **EvaluationResult**: Final verdict with message and display type
 
 #### Configuration (src/config/questionnaire.ts)
+
 - **Questions Array**: Defines all questions (currently 6):
   1. NFL team preference (dropdown)
   2. Pineapple on pizza opinion (radio)
@@ -71,6 +75,7 @@ The app is built around a config-driven questionnaire evaluation system:
   - Support for complex combinations (AND logic)
 
 #### Evaluation Engine (src/utils/evaluator.ts)
+
 - **QuestionnaireEvaluator class**: Processes answers against rules
 - **Immediate Disqualifier Check**: First pass - any answer marked immediate stops evaluation
 - **Rule Matching**: Evaluates rules in priority order, returns first match
@@ -81,6 +86,7 @@ The app is built around a config-driven questionnaire evaluation system:
   - `approved` - Shows green summary
 
 #### Component Architecture
+
 - **App**: Main container, manages evaluation result state
 - **Questionnaire**: Manages answer collection, triggers evaluation on change
 - **Question**: Renders individual questions (select or radio)
@@ -88,6 +94,7 @@ The app is built around a config-driven questionnaire evaluation system:
 - **ResultSummary**: Sticky bottom banner for final verdicts
 
 #### Data Flow
+
 1. User selects answer → Question component calls onChange
 2. Questionnaire updates answer map in state
 3. useEffect triggers evaluation when all questions answered
@@ -97,18 +104,21 @@ The app is built around a config-driven questionnaire evaluation system:
 7. App renders overlay (immediate) OR summary banner (other)
 
 ### Component Structure (General Guidelines)
+
 - Functional components with TypeScript
 - Props typed with TypeScript interfaces
 - Keep components small and focused
 - Use composition over inheritance
 
 ### Styling Approach
+
 - CSS Modules or plain CSS files co-located with components
 - Support both light and dark mode
 - Mobile-first responsive design
 - Use CSS custom properties for theming
 
 ### Icon Usage
+
 - Use Lucide React for all icons
 - Import only the icons you need (tree-shaking)
 - Example: `import { Heart, Users } from 'lucide-react'`
@@ -117,12 +127,14 @@ The app is built around a config-driven questionnaire evaluation system:
 ## Testing Standards
 
 ### Write Tests for Everything
+
 - Every component should have a test file (e.g., `App.tsx` → `App.test.tsx`)
 - Use React Testing Library for component tests
 - Test user interactions and rendered output
 - Avoid testing implementation details
 
 ### Testing Best Practices
+
 - **Avoid mocks when possible** - Test real implementations
 - Use `screen.getByRole()` for accessibility and better tests
 - Test what users see and interact with
@@ -130,6 +142,7 @@ The app is built around a config-driven questionnaire evaluation system:
 - Keep tests simple and readable
 
 ### Example Test Pattern
+
 ```typescript
 import { render, screen } from '@testing-library/react'
 import { describe, it, expect } from 'vitest'
@@ -146,18 +159,21 @@ describe('MyComponent', () => {
 ## Code Quality Requirements
 
 ### TypeScript
+
 - Strict mode enabled
 - No `any` types (use `unknown` if needed)
 - Explicit return types for functions
 - Interface over type for object shapes
 
 ### Linting & Formatting
+
 - Biome linting must pass before committing
 - Biome handles consistent formatting
 - Run `pnpm run lint:fix` to auto-fix issues
 - VSCode auto-formats on save
 
 ### File Organization
+
 ```
 src/
 ├── components/      # Reusable UI components
@@ -171,11 +187,13 @@ src/
 ## Git Workflow
 
 ### Commits
+
 - Write clear, descriptive commit messages
 - Run tests and linting before committing
 - Keep commits focused and atomic
 
 ### CI/CD
+
 - GitHub Actions runs on all pushes to main and PRs
 - Pipeline checks: lint → type-check → test with required coverage → build
 - All checks must pass before merging
@@ -183,36 +201,43 @@ src/
 ## Cloudflare Pages Deployment
 
 ### Build Configuration
+
 - **Build command**: `npm run build`
 - **Build output directory**: `dist`
 - **Node version**: Cloudflare Pages reads it from `.nvmrc`
 
 ### Deployment Methods
+
 1. **GitHub Integration** (recommended): Auto-deploy on push to main
 2. **Wrangler CLI**: Manual deployment with `wrangler pages deploy dist`
 
 ### Configuration File
+
 - `wrangler.toml` contains Cloudflare Pages settings
 - Output directory is set to `dist`
 
 ## Important Notes
 
 ### Node Version Management
+
 - **Always use the Node.js version** specified in `.nvmrc`
 - GitHub Actions reads from `.nvmrc` automatically
 - Use `nvm use` locally to switch versions
 
 ### Dependencies
+
 - Keep dependencies up to date with latest stable versions
 - Use exact versions in package.json for consistency
 - Prefer packages with TypeScript support
 
 ### Documentation
+
 - Update README when adding major features
 - Document complex logic with comments
 - Keep CLAUDE.md (this file) current with architectural decisions
 
 ### Performance
+
 - Vite provides fast HMR and optimized builds
 - Lucide React icons are tree-shaken automatically
 - Code splitting happens automatically with dynamic imports
@@ -220,6 +245,7 @@ src/
 ## Common Tasks
 
 ### Adding a New Component
+
 1. Create component file: `src/components/MyComponent.tsx`
 2. Create test file: `src/components/MyComponent.test.tsx`
 3. Create styles: `src/components/MyComponent.css` (if needed)
@@ -227,12 +253,14 @@ src/
 5. Import and use in parent component
 
 ### Adding New Icons
+
 1. Browse available icons: https://lucide.dev/icons/
 2. Import from lucide-react: `import { IconName } from 'lucide-react'`
 3. Use in JSX: `<IconName size={24} />`
 4. Tree-shaking handles the rest automatically
 
 ### Debugging
+
 - Use browser DevTools and React DevTools
 - Vitest UI for debugging tests: `pnpm run test:ui`
 - TypeScript errors show in IDE and `pnpm run type-check`
@@ -240,12 +268,14 @@ src/
 ## Code Style
 
 ### Naming Conventions
+
 - Components: PascalCase (`MyComponent.tsx`)
 - Functions/variables: camelCase (`calculateAge`)
 - Constants: UPPER_SNAKE_CASE (`MAX_AGE`)
 - CSS classes: kebab-case (`my-component`)
 
 ### Formatting Rules
+
 - 2 spaces for indentation
 - Single quotes for strings
 - No semicolons
@@ -256,7 +286,9 @@ src/
 ## Project-Specific Context
 
 ### Application Purpose
+
 A humorous questionnaire that evaluates dating compatibility based on personal preferences and opinions. Users answer questions about:
+
 - Sports team allegiance (NFL teams)
 - Food opinions (pineapple on pizza, ketchup on hot dogs)
 - Religious affiliation (Lutheran)
@@ -264,6 +296,7 @@ A humorous questionnaire that evaluates dating compatibility based on personal p
 The system provides immediate feedback for deal-breakers and nuanced evaluations for complex combinations of answers.
 
 ### Current Features
+
 - 6 configurable questions with immediate disqualifier support
 - Priority-based rule engine for combination logic
 - Immediate visual feedback (red X overlay for hard nos)
@@ -272,6 +305,7 @@ The system provides immediate feedback for deal-breakers and nuanced evaluations
 - Accessibility features (ARIA labels, reduced motion support)
 
 ### Future Features (Potential)
+
 - Additional questions and answer types
 - More complex rule combinations
 - Share results functionality
@@ -280,6 +314,7 @@ The system provides immediate feedback for deal-breakers and nuanced evaluations
 - Results history/tracking
 
 ### Non-Goals
+
 - No user accounts or authentication
 - No backend/database
 - No personal data collection

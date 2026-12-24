@@ -25,17 +25,20 @@ pnpm run type-check   # TypeScript type checking
 ## Code Guidelines
 
 ### TypeScript Standards
+
 - Strict mode enabled - no `any` types (use `unknown` if needed)
 - Explicit return types for functions
 - Use interfaces for object shapes
 
 ### Component Guidelines
+
 - Functional components with hooks (useState, useEffect, etc.)
 - Props typed with TypeScript interfaces
 - Keep components small and focused
 - CSS Modules or plain CSS co-located with components
 
 ### Testing Requirements
+
 - Every component must have tests (Component.tsx → Component.test.tsx)
 - Use React Testing Library with Vitest
 - Test user interactions and rendered output
@@ -43,6 +46,7 @@ pnpm run type-check   # TypeScript type checking
 - Prefer `screen.getByRole()` for accessibility
 
 ### Code Style
+
 - Components: PascalCase (`MyComponent.tsx`)
 - Functions/variables: camelCase (`calculateAge`)
 - Constants: UPPER_SNAKE_CASE (`MAX_AGE`)
@@ -51,6 +55,7 @@ pnpm run type-check   # TypeScript type checking
 - Max line length: 100 characters
 
 ### Icons
+
 - Use Lucide React for all icons (tree-shakeable)
 - Import only needed icons: `import { Heart } from 'lucide-react'`
 - Browse: https://lucide.dev/icons/
@@ -58,6 +63,7 @@ pnpm run type-check   # TypeScript type checking
 ## Architecture
 
 ### Questionnaire System
+
 The app uses a config-driven questionnaire evaluation system:
 
 - **Configuration** (`src/config/questionnaire.ts`): Questions and evaluation rules
@@ -70,6 +76,7 @@ The app uses a config-driven questionnaire evaluation system:
   - `ResultSummary`: Sticky bottom banner for verdicts
 
 ### File Structure
+
 ```
 src/
 ├── components/      # Reusable UI components
@@ -84,6 +91,7 @@ src/
 ## Important Rules
 
 ### What to Do
+
 ✅ Write tests for all new components and features
 ✅ Run `pnpm run lint` and `pnpm test` before committing
 ✅ Use existing ecosystem tools (pnpm install, scaffolding tools)
@@ -92,6 +100,7 @@ src/
 ✅ Ensure accessibility (ARIA labels, semantic HTML)
 
 ### What Not to Do
+
 ❌ Don't add new linting/testing tools unless necessary
 ❌ Don't remove or modify working tests
 ❌ Don't use `any` types in TypeScript
@@ -102,6 +111,7 @@ src/
 ## Deployment
 
 **Platform:** Cloudflare Pages
+
 - Build command: `npm run build`
 - Output directory: `dist`
 - Auto-deploy on push to main (GitHub integration)

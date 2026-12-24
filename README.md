@@ -73,11 +73,13 @@ The application will be available at `http://localhost:5173`
 Tests are written using Vitest and React Testing Library. All components should have comprehensive test coverage.
 
 Run tests:
+
 ```bash
 pnpm test
 ```
 
 Run tests in watch mode during development:
+
 ```bash
 pnpm run test:watch
 ```
@@ -111,16 +113,19 @@ Cloudflare Pages will automatically deploy on every push to your main branch.
 ### Option 2: Deploy via Wrangler CLI
 
 Install Wrangler:
+
 ```bash
 pnpm add -g wrangler
 ```
 
 Login to Cloudflare:
+
 ```bash
 wrangler login
 ```
 
 Deploy:
+
 ```bash
 pnpm run build
 wrangler pages deploy dist --project-name=who-can-my-daughter-date
@@ -129,6 +134,7 @@ wrangler pages deploy dist --project-name=who-can-my-daughter-date
 ## CI/CD
 
 GitHub Actions workflow is configured to:
+
 - Run linting
 - Run type checking
 - Run tests with required coverage
@@ -187,6 +193,7 @@ The application uses a config-driven questionnaire evaluation system:
 ## Code Quality
 
 The project is configured with:
+
 - **TypeScript strict mode** for maximum type safety
 - **Biome** with formatting settings and React-friendly linting rules
 - **Vitest** for fast unit testing
