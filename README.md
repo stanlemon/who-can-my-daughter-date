@@ -102,7 +102,7 @@ The built files will be in the `dist` directory.
 2. Go to [Cloudflare Pages](https://pages.cloudflare.com/)
 3. Click "Create a project" and connect your GitHub repository
 4. Configure build settings:
-   - **Build command**: `npm run build`
+   - **Build command**: `pnpm run build`
    - **Build output directory**: `dist`
    - **Root directory**: `/`
    - **Node version**: Cloudflare Pages reads it from `.nvmrc`
