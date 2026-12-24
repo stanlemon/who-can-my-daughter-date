@@ -92,13 +92,13 @@ Enhancement suggestions are tracked as GitHub issues. When creating an enhanceme
    pnpm test
    ```
 
-4. **Check linting:**
+4. **Check lint rules and formatting:**
 
    ```bash
    pnpm run lint
    ```
 
-5. **Fix linting issues:**
+5. **Fix lint and formatting issues:**
 
    ```bash
    pnpm run lint:fix

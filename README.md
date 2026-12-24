@@ -54,8 +54,8 @@ The application will be available at `http://localhost:5173`
 - `pnpm run test:coverage` - Run tests and enforce coverage floors
 - `pnpm run test:watch` - Run tests in watch mode
 - `pnpm run test:ui` - Run tests with UI
-- `pnpm run lint` - Check code for linting errors with Biome
-- `pnpm run lint:fix` - Fix linting errors automatically with Biome
+- `pnpm run lint` - Check lint rules and formatting with Biome
+- `pnpm run lint:fix` - Fix lint and formatting errors automatically with Biome
 - `pnpm run format` - Format code with Biome
 - `pnpm run type-check` - Run TypeScript type checking
 
@@ -135,7 +135,7 @@ wrangler pages deploy dist --project-name=who-can-my-daughter-date
 
 GitHub Actions workflow is configured to:
 
-- Run linting
+- Check lint rules and formatting
 - Run type checking
 - Run tests with required coverage
 - Build the application

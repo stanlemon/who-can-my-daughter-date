@@ -16,8 +16,8 @@ pnpm run build        # Production build
 pnpm run preview      # Preview production build
 pnpm test             # Run tests once
 pnpm run test:watch   # Run tests in watch mode
-pnpm run lint         # Check linting
-pnpm run lint:fix     # Fix linting issues
+pnpm run lint         # Check lint rules and formatting
+pnpm run lint:fix     # Fix lint and formatting issues
 pnpm run format       # Format code with Biome
 pnpm run type-check   # TypeScript type checking
 ```

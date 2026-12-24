@@ -34,8 +34,8 @@ pnpm test             # Run tests once
 pnpm run test:coverage # Run tests and enforce coverage floors
 pnpm run test:watch   # Run tests in watch mode
 pnpm run test:ui      # Run tests with UI
-pnpm run lint         # Check linting
-pnpm run lint:fix     # Fix linting issues
+pnpm run lint         # Check lint rules and formatting
+pnpm run lint:fix     # Fix lint and formatting issues
 pnpm run format       # Format code with Biome
 pnpm run type-check   # TypeScript type checking
 ```
@@ -167,7 +167,7 @@ describe('MyComponent', () => {
 
 ### Linting & Formatting
 
-- Biome linting must pass before committing
+- `pnpm run lint` must pass before committing. It checks lint rules and formatting
 - Biome handles consistent formatting
 - Run `pnpm run lint:fix` to auto-fix issues
 - VSCode auto-formats on save
