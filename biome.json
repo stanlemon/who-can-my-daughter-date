@@ -19,7 +19,7 @@
     "enabled": true,
     "includes": ["src/**/*.ts", "src/**/*.tsx", "vite.config.ts"],
     "rules": {
-      "recommended": true,
+      "preset": "recommended",
       "style": {
         "noNonNullAssertion": "off",
         "useImportType": "off",
