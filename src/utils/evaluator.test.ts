@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { QuestionnaireEvaluator } from './evaluator'
 import { questionnaireConfig } from '../config/questionnaire'
-import type { UserAnswers } from '../types/questions'
+import type { Question, RuleCondition, UserAnswers } from '../types/questions'
 
 describe('QuestionnaireEvaluator', () => {
   const evaluator = new QuestionnaireEvaluator(
@@ -526,6 +526,55 @@ describe('QuestionnaireEvaluator', () => {
 
       expect(result.verdict).toBe('conditional')
       expect(result.message).toContain('Unable to determine compatibility')
+    })
+  })
+
+  describe('Conditions on one question', () => {
+    const question: Question = {
+      id: 'manners',
+      text: 'Manners?',
+      type: 'radio',
+      options: [
+        { value: 'poor', label: 'Poor', weight: -5 },
+        { value: 'fair', label: 'Fair', weight: 0 },
+        { value: 'good', label: 'Good', weight: 5 },
+      ],
+    }
+
+    // The verdict is 'approved' if the condition is met, and the 'conditional' fallback if not.
+    const verdictFor = (condition: Omit<RuleCondition, 'questionId'>, answer: string) =>
+      new QuestionnaireEvaluator(
+        [question],
+        [
+          {
+            id: 'manners-rule',
+            description: 'Depends on manners only',
+            conditions: [{ questionId: 'manners', ...condition }],
+            verdict: 'approved',
+            message: 'Matched',
+            priority: 1,
+          },
+        ]
+      ).evaluate(createAnswers({ manners: answer })).verdict
+
+    it.each([
+      ['poor', 'conditional'],
+      ['fair', 'approved'],
+      ['good', 'approved'],
+    ])('compares a %s answer with the minimum score', (answer, verdict) => {
+      expect(verdictFor({ minScore: 0 }, answer)).toBe(verdict)
+    })
+
+    it.each([
+      ['poor', 'approved'],
+      ['fair', 'approved'],
+      ['good', 'conditional'],
+    ])('compares a %s answer with the maximum score', (answer, verdict) => {
+      expect(verdictFor({ maxScore: 0 }, answer)).toBe(verdict)
+    })
+
+    it('does not meet a condition that has nothing to check', () => {
+      expect(verdictFor({}, 'good')).toBe('conditional')
     })
   })
 })
